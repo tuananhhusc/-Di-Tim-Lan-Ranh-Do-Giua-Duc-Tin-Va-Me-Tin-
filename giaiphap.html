@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 6: Giải Pháp - Lằn Ranh Đỏ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #8B2635;
+            border-left-color: #8B2635;
+            background-color: rgba(139, 38, 53, 0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toc {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html" class="text-faith-neutral hover:text-faith-primary transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-neutral hover:text-faith-primary transition">Tín lý</a>
+                    <a href="vanhoa.html" class="text-faith-neutral hover:text-faith-primary transition">Văn hóa</a>
+                    <a href="truyen-thong.html" class="text-faith-neutral hover:text-faith-primary transition">Truyền
+                        thông</a>
+                    <a href="diemnong.html" class="text-faith-neutral hover:text-faith-primary transition">Điểm nóng</a>
+                    <a href="giaiphap.html" class="text-faith-primary font-bold border-b-2 border-faith-primary">Giải
+                        pháp</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="flex-grow flex">
+        <!-- Sticky Sidebar TOC -->
+        <aside class="sidebar-toc hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky top-20 p-6">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-faith-secondary mb-4">Mục lục</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#section-6-1"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        6.1. Đức tin Trưởng thành
+                    </a>
+                    <a href="#section-6-2"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        6.2. Đối thoại với Khoa học
+                    </a>
+                    <a href="#section-6-3"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        6.3. Người trẻ & Truyền thông
+                    </a>
+                    <a href="#section-conclusion"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📌 Kết luận
+                    </a>
+                    <a href="#section-references"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📚 Tài liệu Tham khảo
+                    </a>
+                </nav>
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <a href="diemnong.html" class="text-xs text-gray-500 hover:text-faith-primary block mb-1">← Chương
+                        trước</a>
+                    <a href="index.html"
+                        class="text-xs text-faith-primary hover:text-faith-secondary block font-bold">🏠 Trang chủ</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-faith-primary mb-4 leading-tight">Kiến tạo Giải
+                pháp:
+                Hướng tới một Đức tin Trưởng thành</h1>
+            <p class="text-gray-500 text-sm mb-8 font-sans">Đề xuất các giải pháp mục vụ và kết luận tổng quan cho
+                nghiên cứu.</p>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <!-- Abstract -->
+                <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-8 not-prose">
+                    <h4 class="font-bold text-faith-accent uppercase tracking-wider text-xs mb-2">Tóm tắt Chương</h4>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        Chương cuối này đề xuất các giải pháp mục vụ cụ thể để xây dựng đức tin trưởng thành cho người
+                        Công giáo Việt Nam, đặc biệt là giới trẻ. Các giải pháp tập trung vào ba trụ cột: Giáo dục Tín
+                        lý, Đối thoại với Khoa học, và Thừa sai Kỹ thuật số.
+                    </p>
+                </div>
+
+                <h3 id="section-6-1"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    6.1. Đức tin Tìm kiếm sự Hiểu biết (Fides Quaerens Intellectum)
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Làm thế nào để người Công giáo Việt Nam, đặc biệt là giới trẻ, có thể đứng vững trên lằn ranh đỏ này
+                    mà
+                    không bị trượt ngã? Giải pháp căn cơ nằm ở việc giáo dục và xây dựng sự trưởng thành đức tin.
+                </p>
+                <p>
+                    Theo truyền thống thần học của Thánh Anselmo Canterbury, đức tin không chỉ dừng lại ở cảm xúc ("Lòng
+                    ta bừng cháy") mà còn đòi hỏi sự dấn thân của trí tuệ. Người tín hữu cần hiểu <em>tại sao</em> Giáo
+                    hội dạy điều đó, chứ không chỉ tin vì cha mẹ truyền lại (Newman, 1870).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-faith-light hover:shadow-md transition">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="font-bold text-lg text-faith-primary mb-2">Đức tin Tìm kiếm sự Hiểu biết</h3>
+                    <p class="text-sm text-gray-600">Không chỉ dừng lại ở cảm xúc mà phải dấn thân của trí tuệ. Hiểu TẠI
+                        SAO Giáo hội dạy điều đó.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-faith-light hover:shadow-md transition">
+                    <div class="text-4xl mb-4">🔬</div>
+                    <h3 class="font-bold text-lg text-faith-primary mb-2">Đối thoại với Khoa học</h3>
+                    <p class="text-sm text-gray-600">Đức tin trưởng thành không sợ khoa học. Biết phân biệt đâu là bệnh
+                        lý tâm thần, đâu là vấn đề tâm linh.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-faith-light hover:shadow-md transition">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="font-bold text-lg text-faith-primary mb-2">Người trẻ làm chủ Truyền thông</h3>
+                    <p class="text-sm text-gray-600">Trở thành "nhà thừa sai kỹ thuật số". Lan toả lối sống tích cực
+                        thay vì thụ động tiêu thụ tin giả.</p>
+                </div>
+            </div>
+
+            <!-- Pastoral Success Metrics -->
+            <div class="stat-box my-10">
+                <h4 class="font-bold text-faith-primary mb-4 flex items-center">
+                    <span class="mr-2">✅</span> Hướng Đi Tích Cực từ Kinh Nghiệm
+                </h4>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    Các Giáo phận thành công trong việc giảm mê tín dù đều áp dụng chiến lược
+                    <strong>giáo dục tín lý có hệ thống</strong> kết hợp với <strong>truyền thông kỹ thuật số chủ
+                        động</strong>:
+                </p>
+                <div class="grid md:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-white rounded-lg border border-faith-light">
+                        <div class="text-faith-primary font-bold text-2xl mb-1">3-5 năm</div>
+                        <div class="text-xs text-gray-600 uppercase tracking-wide">Thời gian cần thiết</div>
+                        <p class="text-xs text-gray-500 mt-2">Để xây dựng văn hóa phân định trong cộng đoàn</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border border-faith-light">
+                        <div class="text-faith-primary font-bold text-2xl mb-1">Giới Trẻ</div>
+                        <div class="text-xs text-gray-600 uppercase tracking-wide">Đối tượng ưu tiên</div>
+                        <p class="text-xs text-gray-500 mt-2">Thế hệ kỹ thuật số có khả năng verify thông tin tốt hơn
+                        </p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border border-faith-light">
+                        <div class="text-faith-primary font-bold text-2xl mb-1">GLHTCG</div>
+                        <div class="text-xs text-gray-600 uppercase tracking-wide">Nền tảng chính</div>
+                        <p class="text-xs text-gray-500 mt-2">Giáo lý Hội Thánh làm kim chỉ nan cho mọi phân định</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <h3 id="section-6-2"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    6.2. Đối thoại với Khoa học
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Đức tin trưởng thành không sợ khoa học. Như Đức Giáo hoàng Gioan Phaolô II đã viết: "Đức tin và lý
+                    trí như hai cánh mà nhờ đó tinh thần con người vươn lên chiêm ngưỡng chân lý" (Gioan Phaolô II,
+                    1998).
+                </p>
+                <p>
+                    Trong bối cảnh phân định đức tin - mê tín, điều này có nghĩa là biết phân biệt đâu là bệnh lý tâm
+                    thần cần bác sĩ, đâu là vấn đề tâm linh cần sự đồng hành thiêng liêng. Không phải mọi biểu hiện bất
+                    thường đều là "quỷ nhập", và không phải mọi nỗi đau đều chỉ cần cầu nguyện.
+                </p>
+
+                <h3 id="section-6-3"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    6.3. Người trẻ làm chủ Truyền thông Số
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Thay vì thụ động tiêu thụ tin giả, người trẻ Công giáo được mời gọi trở thành "nhà thừa sai kỹ thuật
+                    số" (Digital Missionaries). Điều này đòi hỏi không chỉ kỹ năng sử dụng công nghệ mà còn sự trưởng
+                    thành trong đức tin và khả năng phân định thông tin (Hội đồng Tòa Thánh về Truyền thông Xã hội,
+                    2002).
+                </p>
+            </div>
+
+            <!-- Conclusion Box -->
+            <div id="section-conclusion"
+                class="bg-faith-primary text-white p-8 rounded-xl shadow-lg relative overflow-hidden my-10 scroll-mt-24 selection:bg-faith-secondary selection:text-faith-primary">
+                <!-- Background texture/decoration -->
+                <div class="absolute top-0 right-0 -mr-8 -mt-8 opacity-20 transform rotate-12">
+                    <svg width="200" height="200" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11 2v7H7v2h4v11h2V11h4V9h-4V2z" />
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-bold font-serif mb-4 relative z-10 border-b border-white/20 pb-4 inline-block">
+                    Kết luận: Sự Tỉnh thức trên Lằn Ranh Đỏ
+                </h3>
+                <div class="space-y-4 relative z-10 text-white/90 font-light">
+                    <p class="leading-relaxed">
+                        Lằn ranh đỏ không phải là vạch kẻ cố định trên cát, mà là thái độ sống liên lỉ hướng về Chân lý.
+                    </p>
+                    <p class="leading-relaxed">
+                        Lằn ranh đỏ không chỉ để ngăn cấm, mà là để <strong>bảo vệ</strong> phẩm giá con người - những
+                        người được mời gọi sống trong tự do của con cái Chúa, chứ không phải nô lệ cho nỗi sợ hãi vô
+                        hình.
+                    </p>
+                    <div class="mt-6 p-4 bg-black/20 rounded-lg border-l-4 border-faith-secondary italic text-white/90">
+                        "Anh em sẽ biết sự thật, và sự thật sẽ giải phóng anh em." (Ga 8,32)
+                    </div>
+                </div>
+                <button onclick="window.location.href='index.html'"
+                    class="mt-8 bg-faith-secondary text-faith-bg font-bold py-2 px-6 rounded hover:bg-white hover:text-faith-primary transition inline-block">
+                    Quay về Trang chủ
+                </button>
+            </div>
+
+            <!-- APA References -->
+            <div id="section-references" class="mt-10 pt-8 border-t-2 border-faith-primary/20 scroll-mt-24">
+                <h4 class="font-bold text-faith-primary text-lg mb-4 font-serif">Tài liệu Tham khảo</h4>
+                <div class="space-y-3 font-sans">
+                    <div class="apa-entry">Gioan Phaolô II. (1998). <em>Fides et Ratio: Thông điệp về mối tương quan
+                            giữa Đức tin và Lý
+                            trí</em>. Vatican.</div>
+                    <div class="apa-entry">Hội đồng Giám mục Việt Nam. (2025). <em>Thư chung năm 2025: Loan báo Tin Mừng
+                            trong bối cảnh
+                            mới</em>. Hà Nội.</div>
+                    <div class="apa-entry">Hội đồng Tòa Thánh về Truyền thông Xã hội. (2002). <em>Giáo hội và
+                            Internet</em>. Vatican.</div>
+                    <div class="apa-entry">Newman, J. H. (1870). <em>An Essay in Aid of a Grammar of Assent</em>.
+                        London: Burns, Oates & Co.
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="diemnong.html"
+                    class="flex items-center justify-center text-faith-neutral hover:text-faith-primary font-medium transition">
+                    ← Quay lại Điểm nóng
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script>
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h3[id], div[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) { current = section.getAttribute('id'); }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active', 'border-faith-primary', 'bg-faith-primary/5');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'border-faith-primary', 'bg-faith-primary/5');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

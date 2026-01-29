@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 2: Tín Lý - Lằn Ranh Đỏ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #8B2635;
+            border-left-color: #8B2635;
+            background-color: rgba(139, 38, 53, 0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toc {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html" class="text-faith-neutral hover:text-faith-primary transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-primary font-bold border-b-2 border-faith-primary">Tín
+                        lý</a>
+                    <a href="vanhoa.html" class="text-faith-neutral hover:text-faith-primary transition">Văn hóa</a>
+                    <a href="truyen-thong.html" class="text-faith-neutral hover:text-faith-primary transition">Truyền
+                        thông</a>
+                    <a href="diemnong.html" class="text-faith-neutral hover:text-faith-primary transition">Điểm nóng</a>
+                    <a href="giaiphap.html" class="text-faith-neutral hover:text-faith-primary transition">Giải pháp</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="flex-grow flex">
+        <!-- Sticky Sidebar TOC -->
+        <aside class="sidebar-toc hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky top-20 p-6">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-faith-secondary mb-4">Mục lục</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#section-2-1"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        2.1. Điều răn thứ Nhất
+                    </a>
+                    <a href="#section-2-2"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        2.2. Định nghĩa Mê tín (GLHTCG 2117)
+                    </a>
+                    <a href="#section-2-3"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        2.3. Sự Duy nhất của Mặc khải
+                    </a>
+                    <a href="#section-chart"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📊 Biểu đồ Phân định
+                    </a>
+                    <a href="#section-references"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📚 Tài liệu Tham khảo
+                    </a>
+                </nav>
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <a href="dannhap.html" class="text-xs text-gray-500 hover:text-faith-primary block mb-1">← Chương
+                        trước</a>
+                    <a href="vanhoa.html" class="text-xs text-gray-500 hover:text-faith-primary block">Chương sau →</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+            <div class="max-w-none">
+
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-faith-primary mb-4 leading-tight">Tín Lý - Cái
+                    Neo
+                    của Chân lý và Nguyên tắc Bất biến</h1>
+                <p class="text-gray-500 text-sm mb-8 font-sans">Phân tích nền tảng thần học để phân định giữa Đức tin
+                    chân chính và Mê tín dị đoan.</p>
+
+                <div
+                    class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                    <!-- Abstract -->
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-8 not-prose">
+                        <h4 class="font-bold text-faith-accent uppercase tracking-wider text-xs mb-2">Tóm tắt Chương
+                        </h4>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">
+                            Chương này phân tích nền tảng tín lý Công giáo, đặc biệt tập trung vào <strong>Điều răn thứ
+                                Nhất</strong> và các điều khoản GLHTCG 2116-2117 để xác lập tiêu chuẩn phân định đức tin
+                            chân chính và mê tín dị đoan. Thông qua đó, ta xác định rõ các "vùng cấm" mà bất kỳ thực
+                            hành nào vượt qua đều mang tính tội lỗi.
+                        </p>
+                    </div>
+
+                    <h3 id="section-2-1"
+                        class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                        2.1. Điều răn thứ Nhất: Nền tảng Pháp lý Tín lý
+                        <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                    </h3>
+                    <p>
+                        Điều răn thứ Nhất — <em>"Thờ phượng một Đức Chúa Trời và kính mến Người trên hết mọi sự"</em> —
+                        là nền tảng của mọi nguyên tắc phân định. Điều răn này buộc tín hữu phải <strong>chỉ quy hướng
+                            mọi hành vi tôn thờ về Thiên Chúa</strong>, loại trừ mọi hình thức sùng bái hoặc phó thác
+                        vào các thực thể khác (thụ tạo, thần linh dân gian, vong hồn...).
+                    </p>
+                    <p>
+                        Trong bối cảnh Việt Nam, việc vi phạm điều răn này thường xảy ra một cách tinh vi, ẩn dưới vỏ
+                        bọc của "văn hóa" hoặc "truyền thống". Ví dụ: tin rằng ông bà đã khuất có thể "phù hộ" vận mệnh
+                        (thay vì chỉ cầu nguyện cho họ) là đặt người chết vào vị trí của Thiên Chúa.
+                    </p>
+
+                    <!-- Doctrinal Box -->
+                    <div class="my-8 not-prose">
+                        <div class="bg-red-50 border-l-4 border-faith-primary p-5 rounded-r-lg">
+                            <h4 class="font-bold text-faith-primary mb-2 flex items-center">
+                                <span class="mr-2">📜</span> GLHTCG 2116: Về Bói toán
+                            </h4>
+                            <p class="text-sm text-gray-700 italic leading-relaxed">
+                                "Mọi hình thức <strong>bói toán</strong> đều phải bị loại bỏ, dù là việc cậy nhờ Satan
+                                hay ma quỷ, gọi hồn người chết, hay các phương pháp khác được cho là có thể đoán được
+                                tương lai. Xem tử vi, chiêm tinh, xem chỉ tay, giải mộng, xin xăm... đều là những hành
+                                vi che giấu ước muốn <strong>có quyền năng kiểm soát thời gian, lịch sử và con
+                                    người</strong>, và mong muốn này nghịch lại sự tôn trọng và kính sợ phải dành cho
+                                một mình Thiên Chúa."
+                            </p>
+                            <p class="text-xs text-gray-500 mt-2">— Giáo Hội Công Giáo (2012, điều 2116)</p>
+                        </div>
+                    </div>
+
+                    <!-- Church Response Statistics -->
+                    <div class="stat-box my-8">
+                        <h4 class="font-bold text-faith-primary mb-4 flex items-center">
+                            <span class="mr-2">⚠️</span> Cảnh Báo của Giáo Hội Việt Nam
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                                    <strong>Hội đồng Giám mục Việt Nam</strong> đã chính thức cảnh báo các tín hữu tránh
+                                    xa
+                                    các thực hành mê tín và bói toán. Đặc biệt, Tổng Giáo phận Sài Gòn đã phát hành cảnh
+                                    báo
+                                    về "sùng kính Đức Mẹ giả" và "các nghi thức lệch lạc nhằm trừ tà ma".
+                                </p>
+                                <p class="text-xs text-gray-600 italic">
+                                    Nguồn: Catholic Bishops' Conference of Vietnam, EWTN News (2023)
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                                    <strong>Bối cảnh:</strong> Nhiều phong trào tự xưng có "sứ điệp từ trời" đã lan
+                                    truyền
+                                    qua mạng xã hội, tuyên bố có thể chữa bệnh hoặc tiên tri tương lai, đe dọa đức tin
+                                    của tín hữu. Giáo hội nhấn mạnh chỉ có Kinh Thánh và Thánh Truyền là nguồn mặc khải
+                                    đáng tin cậy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 id="section-2-2"
+                        class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                        2.2. Định nghĩa Mê tín theo Tín lý (GLHTCG 2117)
+                        <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                    </h3>
+                    <p>
+                        Sách Giáo lý (điều 2117) đưa ra định nghĩa rõ ràng: <strong>Mê tín là sự lệch lạc trong tâm tình
+                            tôn giáo và trong cách thể hiện tâm tình đó</strong>. Điều đáng lưu ý là mê tín có thể xảy
+                        ra <em>ngay cả khi</em> một người đang thờ phượng Thiên Chúa chân thật.
+                    </p>
+                    <p>
+                        Ví dụ điển hình: Nếu một người tin rằng chỉ cần đọc đủ 9 hay 33 kinh (một con số "may mắn") thì
+                        lời cầu mới linh nghiệm, thì người đó đang rơi vào mê tín — vì họ gán <strong>quyền năng ma
+                            thuật cho con số và hình thức</strong>, chứ không phải phó thác vào Thiên Chúa.
+                    </p>
+
+                    <!-- Comparison Table -->
+                    <div class="my-8 not-prose overflow-x-auto">
+                        <table class="w-full text-sm border-collapse border border-gray-200 rounded-lg shadow-sm">
+                            <caption class="text-left text-xs text-gray-500 mb-2 italic">Bảng 1: So sánh Đức tin Chân
+                                chính và Mê tín Dị đoan</caption>
+                            <thead class="bg-faith-primary text-white">
+                                <tr>
+                                    <th class="p-3 text-left font-bold">Tiêu chí</th>
+                                    <th class="p-3 text-left font-bold">Đức tin Chân chính</th>
+                                    <th class="p-3 text-left font-bold">Mê tín Dị đoan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-3 font-bold text-gray-700">Đối tượng hướng về</td>
+                                    <td class="p-3 text-gray-600">Thiên Chúa Ba Ngôi</td>
+                                    <td class="p-3 text-gray-600">Thụ tạo, Vong linh, Thần linh dân gian</td>
+                                </tr>
+                                <tr class="border-b border-gray-100 bg-gray-50">
+                                    <td class="p-3 font-bold text-gray-700">Nguồn gốc Thông tin</td>
+                                    <td class="p-3 text-gray-600">Mặc khải công (Kinh Thánh, Thánh Truyền)</td>
+                                    <td class="p-3 text-gray-600">"Mặc khải tư", Tin đồn, Mạng xã hội</td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-3 font-bold text-gray-700">Thái độ Tâm lý</td>
+                                    <td class="p-3 text-gray-600"><span class="text-green-600 font-bold">Tín
+                                            thác</span>, Tự do, Bình an</td>
+                                    <td class="p-3 text-gray-600"><span class="text-red-600 font-bold">Sợ hãi</span>, Lo
+                                        lắng, Bám víu</td>
+                                </tr>
+                                <tr class="border-b border-gray-100 bg-gray-50">
+                                    <td class="p-3 font-bold text-gray-700">Mục tiêu</td>
+                                    <td class="p-3 text-gray-600">Hiệp thông với Thiên Chúa, cứu rỗi linh hồn</td>
+                                    <td class="p-3 text-gray-600">Thao túng tương lai, Tránh xui xẻo</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="p-3 font-bold text-gray-700">Thẩm quyền Kiểm định</td>
+                                    <td class="p-3 text-gray-600">Giáo hội (Huấn quyền)</td>
+                                    <td class="p-3 text-gray-600">Không có / "Thầy", "Cô" tự phong</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="section-2-3"
+                        class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                        2.3. Sự Duy nhất của Mặc khải
+                        <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                    </h3>
+                    <p>
+                        Hiến chế Tín lý <em>Dei Verbum</em> (Công đồng Vatican II, 1965) khẳng định: <strong>Đức Giêsu
+                            Kitô là Lời duy nhất và chung cuộc của Thiên Chúa</strong>. Sau Ngài, không còn mặc khải
+                        công nào nữa. Điều này nghĩa là mọi "sứ điệp từ trời" (như phong trào MDM - Maria Divine Mercy)
+                        nếu tự nhận mang thông điệp mới và coi trọng hơn Kinh Thánh, thì đương nhiên <strong>vượt qua
+                            lằn ranh đỏ</strong>.
+                    </p>
+                    <p>
+                        Các "mặc khải tư" (private revelations) như thị kiến Fatima, Lộ Đức chỉ được Giáo hội phê chuẩn
+                        khi chúng <em>phù hợp</em> với mặc khải công và không thêm điều gì mới. Chúng là lời nhắc nhở,
+                        không phải nguồn tín lý bổ sung.
+                    </p>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 text-sm italic not-prose">
+                        <strong>Lưu ý Mục vụ:</strong> Việc phân biệt "mặc khải tư hợp lệ" (được Giáo hội công nhận) và
+                        "mặc khải giả" là cực kỳ quan trọng và phức tạp. Khi có nghi ngờ, tín hữu phải tham khảo ý kiến
+                        của Giám mục Giáo phận hoặc các nhà thần học được ủy quyền.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Radar Chart -->
+            <div id="section-chart"
+                class="bg-white rounded-xl shadow-lg border border-faith-light p-8 my-12 fade-on-scroll scroll-mt-24">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-faith-primary">Mô hình Phân định: Đức tin hay Nỗi sợ?</h3>
+                    <p class="text-gray-500 text-sm mt-2">Biểu đồ Radar so sánh các đặc tính tâm lý - linh đạo</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Controls -->
+                    <div class="bg-faith-bg p-6 rounded-xl border border-faith-light flex flex-col">
+                        <h3 class="font-bold text-lg mb-4 text-faith-primary border-b border-faith-light pb-2">Bối cảnh
+                        </h3>
+                        <div class="space-y-3 flex-grow">
+                            <button onclick="updateRadar('core')"
+                                class="scenario-btn w-full text-left px-4 py-3 rounded bg-white hover:bg-faith-secondary hover:text-white transition shadow-sm border border-gray-100 font-medium active-scenario"
+                                data-type="core">
+                                📋 Lý thuyết Căn bản
+                            </button>
+                            <button onclick="updateRadar('health')"
+                                class="scenario-btn w-full text-left px-4 py-3 rounded bg-white hover:bg-faith-secondary hover:text-white transition shadow-sm border border-gray-100 font-medium"
+                                data-type="health">
+                                🏥 Khi Gặp Bệnh Tật
+                            </button>
+                            <button onclick="updateRadar('business')"
+                                class="scenario-btn w-full text-left px-4 py-3 rounded bg-white hover:bg-faith-secondary hover:text-white transition shadow-sm border border-gray-100 font-medium"
+                                data-type="business">
+                                💰 Làm Ăn & Tiền Bạc
+                            </button>
+                            <button onclick="updateRadar('ritual')"
+                                class="scenario-btn w-full text-left px-4 py-3 rounded bg-white hover:bg-faith-secondary hover:text-white transition shadow-sm border border-gray-100 font-medium"
+                                data-type="ritual">
+                                🕯️ Thực Hành Nghi Lễ
+                            </button>
+                        </div>
+                        <div class="mt-6 p-4 bg-white rounded border border-faith-light">
+                            <p id="radar-explanation" class="text-sm text-gray-700 leading-relaxed min-h-[60px]">
+                                Đức tin Công giáo đặt nền tảng trên sự Tín thác (Trust), Mê tín dựa trên Nỗi sợ (Fear).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Chart Canvas -->
+                    <div
+                        class="lg:col-span-2 flex flex-col items-center justify-center bg-faith-bg p-4 rounded-xl border border-faith-light">
+                        <div class="chart-container w-full h-[350px]">
+                            <canvas id="faithRadar"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Table -->
+            <div class="mt-12 bg-gray-50 p-6 rounded-lg border border-gray-200 text-sm text-gray-600">
+                <h4 class="font-bold text-gray-800 mb-3">Tóm lược các Điều khoản Tín lý Quan trọng</h4>
+                <ul class="space-y-2 list-disc pl-5">
+                    <li><strong>GLHTCG 2110-2132:</strong> Các điều về Điều răn thứ Nhất.</li>
+                    <li><strong>GLHTCG 2116:</strong> Cấm bói toán, chiêm tinh, gọi hồn.</li>
+                    <li><strong>GLHTCG 2117:</strong> Định nghĩa mê tín dị đoan.</li>
+                    <li><strong>Dei Verbum, số 4:</strong> Sự chung cuộc của Mặc khải trong Đức Kitô.</li>
+                </ul>
+            </div>
+
+            <!-- APA References -->
+            <div id="section-references" class="mt-10 pt-8 border-t-2 border-faith-primary/20 scroll-mt-24">
+                <h4 class="font-bold text-faith-primary text-lg mb-4 font-serif">Tài liệu Tham khảo</h4>
+                <div class="space-y-3 font-sans">
+                    <div class="apa-entry">Công đồng Vatican II. (1965). <em>Dei Verbum: Hiến chế Tín lý về Mặc khải của
+                            Thiên Chúa</em>.
+                        Vatican.</div>
+                    <div class="apa-entry">EWTN News. (2023). <em>Vietnamese bishops warn against superstition,
+                            fortune-telling</em>. Retrieved from https://www.ewtnnews.com</div>
+                    <div class="apa-entry">Giáo Hội Công Giáo. (1983). <em>Bộ Giáo luật 1983</em>. Điều 750-754 về Huấn
+                        quyền. Vatican.</div>
+                    <div class="apa-entry">Giáo Hội Công Giáo. (2012). <em>Sách Giáo lý Hội Thánh Công giáo</em> (Bản
+                        dịch Việt ngữ chính
+                        thức). Nhà xuất bản Tôn giáo.</div>
+                    <div class="apa-entry">Hội đồng Giám mục Việt Nam. (2025). <em>Thư chung năm 2025: Loan báo Tin Mừng
+                            trong bối cảnh
+                            mới</em>. Hà Nội.</div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-between">
+                <a href="dannhap.html"
+                    class="flex items-center text-faith-neutral hover:text-faith-primary font-medium transition">
+                    ← Dẫn nhập
+                </a>
+                <a href="vanhoa.html"
+                    class="flex items-center text-faith-primary hover:text-faith-secondary font-bold transition group">
+                    Tiếp theo: Văn hoá - Mảnh đất Hội nhập
+                    <span class="ml-2 transform group-hover:translate-x-2 transition">→</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Highlight active TOC item on scroll
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h3[id], div[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('active', 'border-faith-primary', 'bg-faith-primary/5');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'border-faith-primary', 'bg-faith-primary/5');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

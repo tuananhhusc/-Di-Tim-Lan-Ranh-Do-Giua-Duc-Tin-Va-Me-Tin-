@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 5: Điểm Nóng - Lằn Ranh Đỏ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #8B2635;
+            border-left-color: #8B2635;
+            background-color: rgba(139, 38, 53, 0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toc {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html" class="text-faith-neutral hover:text-faith-primary transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-neutral hover:text-faith-primary transition">Tín lý</a>
+                    <a href="vanhoa.html" class="text-faith-neutral hover:text-faith-primary transition">Văn hóa</a>
+                    <a href="truyen-thong.html" class="text-faith-neutral hover:text-faith-primary transition">Truyền
+                        thông</a>
+                    <a href="diemnong.html" class="text-faith-primary font-bold border-b-2 border-faith-primary">Điểm
+                        nóng</a>
+                    <a href="giaiphap.html" class="text-faith-neutral hover:text-faith-primary transition">Giải pháp</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="flex-grow flex">
+        <!-- Sticky Sidebar TOC -->
+        <aside class="sidebar-toc hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky top-20 p-6">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-faith-secondary mb-4">Mục lục</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#section-5-1"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        5.1. Nhóm "Trừ Quỷ Bảo Lộc"
+                    </a>
+                    <a href="#section-5-2"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        5.2. Sứ điệp từ trời (MDM)
+                    </a>
+                    <a href="#section-5-3"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        5.3. Bài học Mục vụ
+                    </a>
+                    <a href="#section-references"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📚 Tài liệu Tham khảo
+                    </a>
+                </nav>
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <a href="truyen-thong.html" class="text-xs text-gray-500 hover:text-faith-primary block mb-1">←
+                        Chương trước</a>
+                    <a href="giaiphap.html" class="text-xs text-gray-500 hover:text-faith-primary block">Chương sau
+                        →</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-faith-primary mb-4 leading-tight">Phân tích Chuyên
+                sâu
+                các Điểm Nóng (Case Studies)</h1>
+            <p class="text-gray-500 text-sm mb-8 font-sans">Nghiên cứu trường hợp các hiện tượng lệch lạc đức tin tại
+                Việt Nam và quốc tế.</p>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <!-- Abstract -->
+                <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-8 not-prose">
+                    <h4 class="font-bold text-faith-accent uppercase tracking-wider text-xs mb-2">Tóm tắt Chương</h4>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        Chương này phân tích chuyên sâu hai trường hợp điển hình: Nhóm "Trừ Quỷ Bảo Lộc" (hiện tượng nội
+                        địa) và phong trào "Sứ điệp từ Trời" - MDM (hiện tượng toàn cầu). Qua đó, rút ra bài học mục vụ
+                        về phương pháp nhận diện và ứng phó với các phong trào lệch lạc.
+                    </p>
+                </div>
+
+                <h3 id="section-5-1"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    5.1. Nhóm "Trừ Quỷ Bảo Lộc": Mê tín núp bóng Đặc sủng
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Để minh họa cụ thể cho sự va chạm giữa Tín lý, Văn hóa và Truyền thông, chúng ta phân tích trường
+                    hợp đã gây xôn xao dư luận tại Giáo phận Đà Lạt.
+                </p>
+            </div>
+
+            <div class="space-y-8 my-8">
+                <!-- Case 1 -->
+                <div
+                    class="bg-white rounded-xl shadow-md overflow-hidden border border-faith-light flex flex-col md:flex-row">
+                    <div class="md:w-1/3 bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center p-8">
+                        <div class="text-center">
+                            <span class="text-5xl block mb-2">⚠️</span>
+                            <h3 class="font-bold text-lg text-gray-800">Nhóm "Trừ Quỷ Bảo Lộc"</h3>
+                            <span class="text-xs text-gray-500">Giáo phận Đà Lạt</span>
+                        </div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <h4 class="font-bold text-xl text-faith-primary mb-3">Khi Mê tín núp bóng Đặc sủng</h4>
+                        <p class="text-sm text-gray-600 mb-4 italic">Bắt nguồn từ Giáo xứ Bảo Lộc, nhóm này tự nhận được
+                            ơn Chúa Cha để trừ quỷ mà không có sự phê chuẩn của Giám mục Giáo phận.</p>
+
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex items-start">
+                                <span class="w-20 flex-shrink-0 font-bold text-faith-primary">Tín lý:</span>
+                                <span>Vi phạm nghiêm trọng khi tự nhận là "Thư ký Chúa Cha", coi thường Giáo luật về trừ
+                                    tà (Giáo luật, Điều 1172).</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-20 flex-shrink-0 font-bold text-faith-secondary">Văn hóa:</span>
+                                <span>Thao túng nỗi sợ ma quỷ vốn phổ biến trong văn hóa dân gian, biến đức tin thành
+                                    cuộc chiến sợ hãi.</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-20 flex-shrink-0 font-bold text-faith-accent">Truyền thông:</span>
+                                <span>Dùng video cảnh "quỷ nhập" la hét để câu view, lan truyền chóng mặt trên mạng xã
+                                    hội.</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span
+                                class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold uppercase">Giáo
+                                hội Cảnh báo</span>
+                            <span class="text-xs text-gray-500">Văn thư Tòa Giám mục Đà Lạt, 2019</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <h3 id="section-5-2"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    5.2. Sứ điệp từ Trời (MDM): Lạc giáo thời @
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Phong trào "Maria Divine Mercy" (MDM) là ví dụ điển hình về sự xâm nhập của lạc giáo qua kênh
+                    Internet toàn cầu, sau đó lan vào cộng đồng Công giáo Việt Nam.
+                </p>
+            </div>
+
+            <div class="space-y-8 my-8">
+                <!-- Case 2 -->
+                <div
+                    class="bg-white rounded-xl shadow-md overflow-hidden border border-faith-light flex flex-col md:flex-row">
+                    <div
+                        class="md:w-1/3 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-8">
+                        <div class="text-center">
+                            <span class="text-5xl block mb-2">🚫</span>
+                            <h3 class="font-bold text-lg text-gray-800">Sứ điệp từ trời (MDM)</h3>
+                            <span class="text-xs text-gray-500">Phong trào Quốc tế</span>
+                        </div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <h4 class="font-bold text-xl text-faith-primary mb-3">Lạc giáo thời @</h4>
+                        <p class="text-sm text-gray-600 mb-4 italic">Phong trào toàn cầu xâm nhập qua Internet, tự nhận
+                            "mặc khải" từ Chúa Giêsu và Đức Mẹ.</p>
+
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex items-start">
+                                <span class="w-28 flex-shrink-0 font-bold text-red-600">Nội dung sai lạc:</span>
+                                <span>Cổ vũ thuyết "Ngàn năm", gọi ĐGH Phanxicô là "ngôn sứ giả", loan báo ngày tận thế
+                                    cụ thể.</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-28 flex-shrink-0 font-bold text-faith-secondary">Cơ chế:</span>
+                                <span>Đánh vào tính tò mò tương lai và thuyết âm mưu, tạo cộng đồng khép kín, cô lập tín
+                                    hữu khỏi Giáo hội.</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="w-28 flex-shrink-0 font-bold text-faith-accent">Hệ quả:</span>
+                                <span>Gây chia rẽ gia đình, bỏ tham dự Thánh lễ, bỏ xưng tội, tách rời khỏi giáo
+                                    xứ.</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold uppercase">Lạc
+                                giáo - Bị kết án</span>
+                            <span class="text-xs text-gray-500">TGM Dublin, Nhiều HĐGM Quốc gia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <h3 id="section-5-3"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    5.3. Bài học Mục vụ từ các Trường hợp
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Từ hai trường hợp trên, có thể rút ra một số bài học quan trọng cho công tác mục vụ:
+                </p>
+
+                <div class="my-6 not-prose">
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg">
+                        <h4 class="font-bold text-blue-800 mb-3">Các Tiêu chí Nhận diện Phong trào Lệch lạc:</h4>
+                        <ol class="text-sm text-gray-700 space-y-2 list-decimal pl-5">
+                            <li><strong>Tự nhận quyền bính:</strong> Không có sự phê chuẩn của Giám mục hoặc Tòa Thánh.
+                            </li>
+                            <li><strong>Nội dung nghịch với Tín lý:</strong> Mâu thuẫn với Kinh Thánh, Giáo lý, hoặc
+                                Huấn quyền.</li>
+                            <li><strong>Gây sợ hãi:</strong> Thao túng tâm lý thay vì đem lại bình an.</li>
+                            <li><strong>Cô lập tín hữu:</strong> Khuyến khích tách rời khỏi giáo xứ, cộng đoàn.</li>
+                            <li><strong>Tìm kiếm lợi ích:</strong> Đòi hỏi tiền bạc hoặc sùng bái cá nhân.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APA References -->
+            <div id="section-references" class="mt-10 pt-8 border-t-2 border-faith-primary/20 scroll-mt-24">
+                <h4 class="font-bold text-faith-primary text-lg mb-4 font-serif">Tài liệu Tham khảo</h4>
+                <div class="space-y-3 font-sans">
+                    <div class="apa-entry">Bộ Giáo lý Đức tin. (1978). <em>Normae de modo procedendi in iudicandis
+                            praesumptis
+                            apparitionibus ac revelationibus</em>. Vatican.</div>
+                    <div class="apa-entry">EWTN News. (2023). <em>Vietnamese bishops warn against superstition,
+                            fortune-telling</em>. Retrieved from https://www.ewtnnews.com</div>
+                    <div class="apa-entry">Giáo Hội Công Giáo. (1983). <em>Bộ Giáo luật 1983</em>. Điều 1172 về Nghi
+                        thức Trừ tà. Vatican.
+                    </div>
+                    <div class="apa-entry">Tòa Giám mục Đà Lạt. (2019). <em>Thông báo về các hoạt động không được phép
+                            tại Giáo xứ Bảo
+                            Lộc</em>. Đà Lạt.</div>
+                    <div class="apa-entry">Tổng Giáo phận Dublin. (2014). <em>Statement on "Maria Divine Mercy"</em>.
+                        Dublin, Ireland.</div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-between">
+                <a href="truyen-thong.html"
+                    class="flex items-center text-faith-neutral hover:text-faith-primary font-medium transition">
+                    ← Truyền thông
+                </a>
+                <a href="giaiphap.html"
+                    class="flex items-center text-faith-primary hover:text-faith-secondary font-bold transition group">
+                    Tiếp theo: Giải pháp & Kết luận
+                    <span class="ml-2 transform group-hover:translate-x-2 transition">→</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script>
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h3[id], div[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) { current = section.getAttribute('id'); }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active', 'border-faith-primary', 'bg-faith-primary/5');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'border-faith-primary', 'bg-faith-primary/5');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

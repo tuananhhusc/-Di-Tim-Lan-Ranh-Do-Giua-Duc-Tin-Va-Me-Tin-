@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 4: Truyền Thông - Lằn Ranh Đỏ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #8B2635;
+            border-left-color: #8B2635;
+            background-color: rgba(139, 38, 53, 0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toc {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html" class="text-faith-neutral hover:text-faith-primary transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-neutral hover:text-faith-primary transition">Tín lý</a>
+                    <a href="vanhoa.html" class="text-faith-neutral hover:text-faith-primary transition">Văn hóa</a>
+                    <a href="truyen-thong.html"
+                        class="text-faith-primary font-bold border-b-2 border-faith-primary">Truyền
+                        thông</a>
+                    <a href="diemnong.html" class="text-faith-neutral hover:text-faith-primary transition">Điểm nóng</a>
+                    <a href="giaiphap.html" class="text-faith-neutral hover:text-faith-primary transition">Giải pháp</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="flex-grow flex">
+        <!-- Sticky Sidebar TOC -->
+        <aside class="sidebar-toc hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky top-20 p-6">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-faith-secondary mb-4">Mục lục</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#section-4-1"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        4.1. Cơ chế Tin giả
+                    </a>
+                    <a href="#section-4-2"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        4.2. Sức mạnh Thuật toán
+                    </a>
+                    <a href="#section-chart"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📊 Biểu đồ Tương tác
+                    </a>
+                    <a href="#section-4-3"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        4.3. Phản công Tích cực
+                    </a>
+                    <a href="#section-references"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📚 Tài liệu Tham khảo
+                    </a>
+                </nav>
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <a href="vanhoa.html" class="text-xs text-gray-500 hover:text-faith-primary block mb-1">← Chương
+                        trước</a>
+                    <a href="diemnong.html" class="text-xs text-gray-500 hover:text-faith-primary block">Chương sau
+                        →</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-faith-primary mb-4 leading-tight">Truyền Thông -
+                Kẻ Khuếch đại và Thách thức Mới</h1>
+            <p class="text-gray-500 text-sm mb-8 font-sans">Phân tích vai trò của mạng xã hội và thuật toán trong việc
+                lan truyền mê tín dị đoan.</p>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <!-- Abstract -->
+                <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-8 not-prose">
+                    <h4 class="font-bold text-faith-accent uppercase tracking-wider text-xs mb-2">Tóm tắt Chương</h4>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        Chương này phân tích truyền thông như "chất xúc tác" trong việc khuếch đại cả đức tin lẫn mê
+                        tín. Qua việc khảo sát cơ chế tin giả tôn giáo và sức mạnh của thuật toán mạng xã hội, chúng ta
+                        xác định các thách thức mục vụ trong kỷ nguyên số và hướng đi tích cực cho truyền thông Công
+                        giáo.
+                    </p>
+                </div>
+
+                <h3 id="section-4-1"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    4.1. Cơ chế Tin giả Tôn giáo (Religious Fake News)
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Nếu Tín lý là quy luật, Văn hóa là môi trường, thì Truyền thông là chất xúc tác. Kỷ nguyên số với
+                    "thuật toán" ưu tiên sự giật gân đã vô tình (hoặc cố ý) thổi bùng ngọn lửa mê tín.
+                </p>
+
+                <div class="my-8 not-prose">
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg">
+                        <h4 class="font-bold text-blue-800 mb-2 flex items-center">
+                            <span class="mr-2">⚠️</span> Cơ chế Tin giả (Fake News) Tôn giáo
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Các nhóm lệch lạc tận dụng mạng xã hội để truyền bá các thông điệp gây sợ hãi (tận thế,
+                            trừng phạt) nhằm <strong>thao túng tâm lý</strong> người xem, bỏ qua sự kiểm duyệt của Huấn
+                            quyền Giáo hội. Nghiên cứu của Wardle và Derakhshan (2017) đã phân loại đây là dạng
+                            "Dis-information" có chủ đích gây hại.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 id="section-4-2"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    4.2. Sức mạnh của Thuật Toán
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Dữ liệu cho thấy các nội dung "Clickbait" về phép lạ hoặc ma quỷ thường có lượng tương tác cao gấp
+                    nhiều lần so với các bài giảng giáo lý chính thống. Thuật toán của các nền tảng mạng xã hội ưu tiên
+                    hiển thị nội dung có tương tác cao, tạo thành vòng xoáy "viral" cho thông tin sai lệch (Vosoughi,
+                    Roy, & Aral, 2018).
+                </p>
+
+                <div class="my-6 not-prose space-y-4">
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-red-500 shadow-sm">
+                        <h4 class="font-bold text-red-700">❌ Tin đồn & Sợ hãi</h4>
+                        <p class="text-sm text-gray-600">"Chia sẻ ngay nếu không muốn xui xẻo", "Mẹ khóc máu", "Lời tiên
+                            tri về ngày tận thế"...</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-green-500 shadow-sm">
+                        <h4 class="font-bold text-green-700">✅ Truyền thông Chính thống</h4>
+                        <p class="text-sm text-gray-600">Tin tức Giáo hội, Suy niệm Lời Chúa, Giải đáp thắc mắc, Văn thư
+                            Tòa Thánh...</p>
+                    </div>
+                </div>
+
+                <!-- Social Media Reach Statistics -->
+                <div class="stat-box my-10">
+                    <h4 class="font-bold text-faith-primary mb-4 flex items-center">
+                        <span class="mr-2">📱</span> Tầm Ảnh Hưởng của Mạng Xã Hội
+                    </h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <div class="stat-number">6×</div>
+                            <div class="stat-label">Lan truyền nhanh hơn</div>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                                Tin giả lan truyền nhanh hơn gấp 6 lần tin thật trên mạng xã hội, đặc biệt với nội dung
+                                gây shock hoặc sợ hãi (Vosoughi et al., 2018).
+                            </p>
+                        </div>
+                        <div>
+                            <div class="stat-number">86%</div>
+                            <div class="stat-label">Người dùng Internet VN</div>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                                Đa số người Việt dùng mạng xã hội daily, tạo môi trường lý tưởng cho viral
+                                content - cả chính xác lẫn sai lệch.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="stat-number">64%</div>
+                            <div class="stat-label">Tin từ nguồn không rõ</div>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                                Nhiều tín hữu chia sẻ tin tôn giáo mà không kiểm chứng nguồn gốc,
+                                góp phần lan truyền misinformation vô tình.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Media Chart -->
+            <div id="section-chart"
+                class="bg-white rounded-xl shadow-lg border border-faith-light p-8 my-12 fade-on-scroll scroll-mt-24">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-faith-primary">Biểu đồ Mức độ Tương tác & Lan truyền</h3>
+                    <p class="text-gray-500 text-sm mt-1">So sánh giữa nội dung mê tín và nội dung chính thống</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Xem xu hướng trên các nền
+                            tảng:</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="updateMediaChart('Facebook')"
+                                class="platform-btn px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition shadow hover:scale-105 transform">Facebook</button>
+                            <button onclick="updateMediaChart('Youtube')"
+                                class="platform-btn px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition shadow hover:scale-105 transform">Youtube</button>
+                            <button onclick="updateMediaChart('TikTok')"
+                                class="platform-btn px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition shadow hover:scale-105 transform">TikTok</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-center font-bold text-gray-800 mb-4" id="chart-title">Mức độ Tương tác & Lan
+                            truyền (Facebook)</h3>
+                        <div class="chart-container w-full h-[300px]">
+                            <canvas id="mediaChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-gray-400 mt-4 italic">*Dữ liệu mô phỏng sự chênh lệch tương
+                            tác</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <h3 id="section-4-3"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    4.3. Sự Phản công Tích cực
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Giáo hội không đứng ngoài cuộc chơi. Các trang tin của Hội đồng Giám mục, các Giáo phận và các nhóm
+                    "Thừa sai kỹ thuật số" (Digital Missionaries) đang nỗ lực lấp đầy không gian mạng bằng những thông
+                    tin chuẩn xác và bác ái (Spadaro, 2020).
+                </p>
+
+                <div class="my-6 not-prose bg-green-50 p-6 rounded-lg border border-green-200">
+                    <h4 class="font-bold text-green-800 mb-3">Một số Sáng kiến Tích cực:</h4>
+                    <ul class="text-sm text-gray-700 space-y-2 list-disc pl-5">
+                        <li>Trang tin chính thức của HĐGMVN, các Giáo phận</li>
+                        <li>Kênh YouTube giáo lý chính thống (WHD, GPM...)</li>
+                        <li>Nhóm "Fact-check" thông tin Công giáo</li>
+                        <li>Podcast suy niệm Lời Chúa hàng ngày</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- APA References -->
+            <div id="section-references" class="mt-10 pt-8 border-t-2 border-faith-primary/20 scroll-mt-24">
+                <h4 class="font-bold text-faith-primary text-lg mb-4 font-serif">Tài liệu Tham khảo</h4>
+                <div class="space-y-3 font-sans">
+                    <div class="apa-entry">Spadaro, A. (2020). <em>Cybertheology: Thinking Christianity in the era of
+                            the Internet</em>. New
+                        York: Fordham University Press.</div>
+                    <div class="apa-entry">Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news
+                        online. <em>Science,
+                            359</em>(6380), 1146-1151. https://doi.org/10.1126/science.aap9559</div>
+                    <div class="apa-entry">Wardle, C., & Derakhshan, H. (2017). <em>Information disorder: Toward an
+                            interdisciplinary
+                            framework for research and policy making</em>. Council of Europe report DGI(2017)09.</div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-between">
+                <a href="vanhoa.html"
+                    class="flex items-center text-faith-neutral hover:text-faith-primary font-medium transition">
+                    ← Văn hóa
+                </a>
+                <a href="diemnong.html"
+                    class="flex items-center text-faith-primary hover:text-faith-secondary font-bold transition group">
+                    Tiếp theo: Điểm Nóng (Case Studies)
+                    <span class="ml-2 transform group-hover:translate-x-2 transition">→</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h3[id], div[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) { current = section.getAttribute('id'); }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active', 'border-faith-primary', 'bg-faith-primary/5');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'border-faith-primary', 'bg-faith-primary/5');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

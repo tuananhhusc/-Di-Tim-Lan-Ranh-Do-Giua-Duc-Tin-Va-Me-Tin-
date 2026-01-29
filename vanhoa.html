@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 3: Văn Hoá - Lằn Ranh Đỏ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-link {
+            transition: all 0.2s ease;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: #8B2635;
+            border-left-color: #8B2635;
+            background-color: rgba(139, 38, 53, 0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toc {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html" class="text-faith-neutral hover:text-faith-primary transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-neutral hover:text-faith-primary transition">Tín lý</a>
+                    <a href="vanhoa.html" class="text-faith-primary font-bold border-b-2 border-faith-primary">Văn
+                        hóa</a>
+                    <a href="truyen-thong.html" class="text-faith-neutral hover:text-faith-primary transition">Truyền
+                        thông</a>
+                    <a href="diemnong.html" class="text-faith-neutral hover:text-faith-primary transition">Điểm nóng</a>
+                    <a href="giaiphap.html" class="text-faith-neutral hover:text-faith-primary transition">Giải pháp</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout with Sidebar -->
+    <div class="flex-grow flex">
+        <!-- Sticky Sidebar TOC -->
+        <aside class="sidebar-toc hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky top-20 p-6">
+                <h4 class="font-bold text-xs uppercase tracking-widest text-faith-secondary mb-4">Mục lục</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#section-3-1"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        3.1. Cột mốc 1965
+                    </a>
+                    <a href="#section-3-2"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        3.2. Vùng Xám trong Thực hành
+                    </a>
+                    <a href="#section-cards"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📋 Bảng Phân định Thực hành
+                    </a>
+                    <a href="#section-references"
+                        class="toc-link block py-2 px-3 border-l-2 border-transparent text-gray-600 hover:text-faith-primary">
+                        📚 Tài liệu Tham khảo
+                    </a>
+                </nav>
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <a href="tinly.html" class="text-xs text-gray-500 hover:text-faith-primary block mb-1">← Chương
+                        trước</a>
+                    <a href="truyen-thong.html" class="text-xs text-gray-500 hover:text-faith-primary block">Chương sau
+                        →</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow max-w-4xl mx-auto px-4 py-12">
+
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-faith-primary mb-4 leading-tight">Văn Hóa - Mảnh
+                đất của Hội nhập và Những Vùng Xám</h1>
+            <p class="text-gray-500 text-sm mb-8 font-sans">Phân tích sự giao thoa giữa đức tin Kitô giáo và tín ngưỡng
+                dân gian Việt Nam.</p>
+
+            <div class="prose prose-lg prose-slate max-w-none font-serif text-gray-700 leading-relaxed text-justify">
+                <!-- Abstract -->
+                <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-8 not-prose">
+                    <h4 class="font-bold text-faith-accent uppercase tracking-wider text-xs mb-2">Tóm tắt Chương</h4>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        Chương này phân tích môi trường văn hóa Việt Nam như "mảnh đất" mà đức tin Kitô giáo được gieo
+                        trồng. Qua cột mốc lịch sử năm 1965 về tôn kính Tổ tiên, chúng ta xác định các "vùng xám" trong
+                        thực hành và tiêu chí phân định giữa hội nhập văn hóa chính đáng và pha trộn mê tín.
+                    </p>
+                </div>
+
+                <h3 id="section-3-1"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    3.1. Cột mốc 1965: Lằn ranh mới về Tôn kính Tổ tiên
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Văn hóa là đại dương mà con thuyền Đức tin đang bơi lội. Văn hóa Việt Nam với bề dày tín ngưỡng dân
+                    gian đã tạo nên một tâm thức tôn giáo đặc thù. Đây vừa là cơ hội cho sự hội nhập, vừa là nguy cơ của
+                    sự pha trộn hỗn tạp.
+                </p>
+                <p>
+                    Thông cáo năm 1965 của Hội đồng Giám mục Việt Nam là bước ngoặt lịch sử trong tiến trình hội nhập
+                    văn hóa. Giáo hội phân định rõ ràng: <strong>Được phép</strong>
+                    thực hiện các nghi thức "tôn kính dân sự" (hiếu kính), nhưng <strong>tuyệt đối không</strong> chấp
+                    nhận các hành vi "tôn giáo mê tín" — tức coi người chết như thần linh có quyền năng ban phước giáng
+                    họa (HĐGMVN, 1965).
+                </p>
+
+                <div class="my-8 not-prose">
+                    <div class="bg-green-50 border-l-4 border-green-600 p-5 rounded-r-lg">
+                        <h4 class="font-bold text-green-800 mb-2 flex items-center">
+                            <span class="mr-2">✅</span> Thông cáo HĐGMVN 1965: Được phép
+                        </h4>
+                        <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+                            <li>Lập bàn thờ tổ tiên trong gia đình</li>
+                            <li>Thắp nhang, đốt nến trước bàn thờ</li>
+                            <li>Vái lạy như cử chỉ hiếu kính</li>
+                            <li>Cúng giỗ bằng hoa quả, thức ăn</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Statistical Data Callout -->
+                <div class="stat-box my-10">
+                    <h4 class="font-bold text-faith-primary mb-4 flex items-center">
+                        <span class="mr-2">📊</span> Bối Cảnh Văn Hóa và Thống Kê
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="stat-number">7M</div>
+                            <div class="stat-label">Công giáo Việt Nam (2023)</div>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                                Chiếm 6,6-7,4% dân số, Công giáo Việt Nam là cộng đồng đông thứ 5 châu Á.
+                                Nhiều tín hữu thực hành cả nghi lễ Công giáo và tôn kính tổ tiên truyền thống.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="stat-number">47%</div>
+                            <div class="stat-label">Tin linh hồn trong thiên nhiên</div>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                                Gần một nửa người Việt tin rằng linh hồn cư ngụ trong núi, sông và cây cối (Pew
+                                Research, 2023).
+                                Điều này thể hiện tâm thức phiếm thần sâu sắc trong văn hóa.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-faith-bg rounded-lg border-l-4 border-faith-secondary">
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <strong>Thực tế hội nhập:</strong> Công giáo Việt Nam đã phát triển một "Chủ nghĩa Công giáo
+                            Việt Nam"
+                            đặc trưng, nơi các tín hữu thực hiện lễ Tết với đầy đủ trang trí, sum họp gia đình và ăn
+                            uống truyền thống,
+                            nhưng tránh các nghi lễ như "Tiễn Ông Táo" (Kitchen Gods' Day) và "xông đất" (first footing
+                            belief)
+                            vì chúng mang yếu tố tôn giáo mâu thuẫn với đức tin.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 id="section-3-2"
+                    class="text-2xl font-bold text-faith-primary mt-10 mb-4 font-serif relative inline-block scroll-mt-24">
+                    3.2. Vùng Xám trong Thực hành: Cần phân định
+                    <span class="absolute bottom-1 left-0 w-full h-1 bg-faith-secondary/20"></span>
+                </h3>
+                <p>
+                    Tuy nhiên, trên thực tế, ranh giới giữa "tôn kính" và "thờ phụng" thường bị xóa nhòa. Nhiều tín hữu
+                    vẫn giữ tâm thức "cầu xin" ông bà phù hộ vận mệnh, thay vì "cầu nguyện cho" các ngài. Đây chính là
+                    điểm mấu chốt cần phân định.
+                </p>
+            </div>
+
+            <!-- Interactive Culture Cards -->
+            <div id="section-cards" class="my-10 scroll-mt-24">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-faith-primary">Bảng Phân định Thực hành Văn hóa</h3>
+                    <p class="text-gray-500 text-sm">Nhấp vào thẻ để xem quan điểm của Giáo hội</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-green-600 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Thờ kính Tổ tiên</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-bold rounded">Được
+                                    phép</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Lập bàn thờ, thắp nhang, vái lạy ông bà.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Biểu hiện của lòng hiếu
+                                        thảo
+                                        (Giới răn 4). Không coi ông bà là thần linh, mà là đấng bậc sinh thành cần cầu
+                                        nguyện.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-red-600 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Xem Bói / Tử Vi</h3>
+                                <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-bold rounded">Cấm kỵ</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Xem ngày tốt xấu, coi chỉ tay, bói toán.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Vi phạm Điều răn 1. Tương
+                                        lai
+                                        thuộc về Chúa. Tò mò tương lai là thiếu tín thác (GLHTCG, 2012, điều 2116).</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-yellow-500 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Phong Thuỷ</h3>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-bold rounded">Thận
+                                    trọng</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Xem hướng nhà, bố trí để 'kích tài lộc'.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Nếu là khoa học môi trường
+                                        (ánh sáng, khí) thì tốt. Nếu tin hướng nhà quyết định vận mạng là mê tín.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-red-600 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Đốt Vàng Mã</h3>
+                                <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-bold rounded">Không phù
+                                    hợp</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Đốt tiền âm phủ, nhà giấy cho người chết.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Sai lạc về cánh chung.
+                                        Linh
+                                        hồn không cần vật chất. Nên thay bằng bác ái và cầu nguyện.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-green-600 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Hành Hương</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-bold rounded">Khuyến
+                                    khích</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Đến La Vang, Tà Pao khấn nguyện.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Đạo đức bình dân tốt đẹp,
+                                        giúp
+                                        đổi mới đức tin, miễn là không biến thành du lịch tâm linh hời hợt.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="culture-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-yellow-500 cursor-pointer hover:shadow-lg transition"
+                        onclick="toggleCultureCard(this)">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-lg font-bold text-gray-800">Xin Lộc & Nước Thánh</h3>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-bold rounded">Phân
+                                    định</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Lấy nước, lá cây từ nơi hành hương.</p>
+                            <div class="accordion-content detail-content border-t border-gray-100">
+                                <div class="accordion-inner pt-4">
+                                    <p class="text-sm text-gray-700"><strong>Tín lý:</strong> Nếu dùng như á bí tích để
+                                        khơi
+                                        dậy lòng tin thì tốt. Nếu tin vật chất tự có phép lạ là mê tín.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2 text-faith-secondary">
+                                <span
+                                    class="transform transition-transform duration-300 inline-block icon-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APA References -->
+            <div id="section-references" class="mt-10 pt-8 border-t-2 border-faith-primary/20 scroll-mt-24">
+                <h4 class="font-bold text-faith-primary text-lg mb-4 font-serif">Tài liệu Tham khảo</h4>
+                <div class="space-y-3 font-sans">
+                    <div class="apa-entry">Giáo Hội Công Giáo. (2012). <em>Sách Giáo lý Hội Thánh Công giáo</em> (Bản
+                        dịch Việt ngữ chính
+                        thức). Nhà xuất bản Tôn giáo.</div>
+                    <div class="apa-entry">Hội đồng Giám mục Việt Nam. (1965). <em>Thông cáo về việc Tôn kính Tổ tiên và
+                            các Anh hùng Liệt
+                            sĩ</em>. Sài Gòn.</div>
+                    <div class="apa-entry">Nguyễn Hồng Dương. (2010). <em>Công giáo trong văn hóa Việt Nam</em>. Hà Nội:
+                        NXB Văn hóa Thông
+                        tin.</div>
+                    <div class="apa-entry">Pew Research Center. (2023). <em>Religious beliefs and practices in Southeast
+                            Asia</em>. Retrieved from https://www.pewresearch.org</div>
+                    <div class="apa-entry">Phan, P. C. (2003). <em>Vietnamese-American Catholics</em>. Mahwah, NJ:
+                        Paulist Press.</div>
+                    <div class="apa-entry">U.S. Department of State. (2023). <em>2022 Report on International Religious
+                            Freedom: Vietnam</em>. Washington, DC: Bureau of Democracy, Human Rights, and Labor.</div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-between">
+                <a href="tinly.html"
+                    class="flex items-center text-faith-neutral hover:text-faith-primary font-medium transition">
+                    ← Tín lý
+                </a>
+                <a href="truyen-thong.html"
+                    class="flex items-center text-faith-primary hover:text-faith-secondary font-bold transition group">
+                    Tiếp theo: Truyền thông - Thách thức mới
+                    <span class="ml-2 transform group-hover:translate-x-2 transition">→</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h3[id], div[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) { current = section.getAttribute('id'); }
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active', 'border-faith-primary', 'bg-faith-primary/5');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'border-faith-primary', 'bg-faith-primary/5');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

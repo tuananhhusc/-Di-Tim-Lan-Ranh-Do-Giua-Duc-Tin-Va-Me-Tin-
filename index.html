@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lằn Ranh Đỏ: Đức Tin & Mê Tín</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'faith-bg': '#F9F7F2',
+                        'faith-primary': '#8B2635',
+                        'faith-secondary': '#D4AF37',
+                        'faith-neutral': '#4A4A4A',
+                        'faith-accent': '#2C3E50',
+                        'faith-light': '#E8E4D9',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans antialiased text-faith-neutral bg-faith-bg flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-faith-light sticky top-0 z-50 shadow-sm/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-faith-primary">Đức Tin & Mê Tín</span>
+                </div>
+                <!-- Links (Desktop) -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dannhap.html"
+                        class="text-faith-neutral hover:text-faith-primary font-medium transition">Dẫn nhập</a>
+                    <a href="tinly.html" class="text-faith-neutral hover:text-faith-primary font-medium transition">Tín
+                        lý</a>
+                    <a href="vanhoa.html" class="text-faith-neutral hover:text-faith-primary font-medium transition">Văn
+                        hóa</a>
+                    <a href="truyen-thong.html"
+                        class="text-faith-neutral hover:text-faith-primary font-medium transition">Truyền thông</a>
+                    <a href="diemnong.html"
+                        class="text-faith-neutral hover:text-faith-primary font-medium transition">Điểm nóng</a>
+                    <a href="giaiphap.html"
+                        class="text-faith-neutral hover:text-faith-primary font-medium transition">Giải pháp</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-faith-primary text-xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+        class="bg-faith-bg relative overflow-hidden flex flex-col items-center justify-center min-h-[calc(100vh-64px)]">
+        <!-- Decorative Border Frame -->
+        <div class="absolute inset-4 md:inset-8 border-4 border-double border-faith-secondary/30 pointer-events-none">
+        </div>
+        <div class="absolute inset-6 md:inset-10 border border-faith-primary/10 pointer-events-none"></div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-6 py-6 fade-on-scroll">
+            <!-- Catholic Symbol -->
+            <div class="mb-5 text-faith-primary/80 opacity-90 transform hover:scale-110 transition duration-700">
+                <svg class="w-12 h-12 mx-auto drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11 2v7H7v2h4v11h2V11h4V9h-4V2z" />
+                </svg>
+            </div>
+
+
+            <!-- Main Title -->
+            <h1
+                class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-faith-primary mb-3 leading-tight drop-shadow-md tracking-tight">
+                Lằn Ranh Đỏ
+            </h1>
+
+            <!-- Subtitle Divider -->
+            <div class="flex items-center justify-center gap-6 my-5 opacity-60">
+                <span class="h-px w-16 md:w-24 bg-faith-primary"></span>
+                <span class="text-xl text-faith-primary font-serif">❖</span>
+                <span class="h-px w-16 md:w-24 bg-faith-primary"></span>
+            </div>
+
+            <h2 class="text-2xl md:text-4xl font-serif italic text-faith-neutral mb-6">
+                Giữa Đức Tin & Mê Tín
+            </h2>
+
+            <!-- Description/Quote -->
+            <p
+                class="text-base md:text-xl text-faith-neutral/80 mb-8 leading-relaxed max-w-2xl mx-auto font-light italic font-serif">
+                "Đức tin không phải là thuốc giảm đau cho những nỗi sợ hãi,<br class="hidden md:block" /> mà là sức mạnh
+                để đối diện với thực tại."
+            </p>
+
+            <!-- CTA Button -->
+            <a href="dannhap.html"
+                class="group relative inline-flex items-center justify-center px-8 py-3 text-sm md:text-base font-bold tracking-widest text-white transition-all duration-500 bg-faith-primary border-2 border-faith-primary hover:bg-transparent hover:text-faith-primary shadow-lg hover:shadow-xl uppercase font-sans">
+                <span
+                    class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                <span class="relative flex items-center">
+                    Bắt Đầu Hành Trình
+                    <span class="ml-2 transform group-hover:translate-x-1 transition">→</span>
+                </span>
+            </a>
+        </div>
+
+        <!-- Ambient Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-faith-secondary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-faith-primary/5 rounded-full blur-3xl"></div>
+    </header>
+
+
+
+    <footer class="bg-white border-t border-faith-light py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Đi tìm lằn ranh đỏ giữa Đức tin và mê tín.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
